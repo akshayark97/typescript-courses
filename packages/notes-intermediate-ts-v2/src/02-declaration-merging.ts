@@ -99,14 +99,22 @@ namespace $ {
 }
 
 //* A look back on classes
-/*
-// // how to test for a value
-// const valueTest = Fruit // Fruit is a value!
-// valueTest.createBanana
+class Fruit2 {
+  name?: string
+  readonly mass?: number
+  color?: string
+  static createBanana() {
+    return Object.freeze({ name: "banana", color: "yellow", mass: 183 })
+  }
+}
 
-// // how to test for a type
-// let typeTest: Fruit = {} as any // Fruit is a type!
-// typeTest.color
+// how to test for a value
+const valueTest = Fruit2 // Fruit is a value!
+valueTest.createBanana
+
+// how to test for a type
+let typeTest: Fruit = {} as any // Fruit is a type!
+typeTest.color
 
 /**/
 export { banana, Fruit }
