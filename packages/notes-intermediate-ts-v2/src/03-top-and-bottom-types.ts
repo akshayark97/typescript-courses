@@ -101,58 +101,60 @@ type NullableStringOrNumber = string | number | null | undefined
 type StringOrNumber = NullableStringOrNumber & {} // ✔️ remove the null and undefined
 
 //* Bottom type: never
-/*
+
 function obtainRandomVehicle(): any {
   return {} as any
 }
 
-// class Car {
-//   drive() {
-//     console.log('vroom')
-//   }
-// }
-// class Truck {
-//   tow() {
-//     console.log('dragging something')
-//   }
-// }
-// type Vehicle = Truck | Car
+class Car {
+  drive() {
+    console.log('vroom')
+  }
+}
+class Truck {
+  tow() {
+    console.log('dragging something')
+  }
+}
 
-// let myVehicle: Vehicle = obtainRandomVehicle()
-
-// // The exhaustive conditional
-// if (myVehicle instanceof Truck) {
-//   myVehicle.tow() // Truck
-// } else if (myVehicle instanceof Car) {
-//   myVehicle.drive() // Car
-// } else {
-//   // NEITHER!
-//   const neverValue: never = myVehicle
-// }
-
-/*
 //? Add Boat
-// class Boat {
-//   isFloating() {
-//     return true
-//   }
-// }
+class Boat {
+  isFloating() {
+    return true
+  }
+}
 
-/*
+type Vehicle = Truck | Car | Boat
+
+let myVehicle: Vehicle = obtainRandomVehicle()
+
+// The exhaustive conditional
+if (myVehicle instanceof Truck) {
+  myVehicle.tow() // Truck
+} else if (myVehicle instanceof Car) {
+  myVehicle.drive() // Car
+} else if (myVehicle instanceof Boat) {
+  myVehicle.isFloating() // Boat
+} else {
+  // NEITHER!
+  const neverValue: never = myVehicle
+}
+
+
 //? Unreachable Error
-// class UnreachableError extends Error {
-//   constructor(_nvr: never, message: string) {
-//     super(message)
-//   }
-// }
+class UnreachableError extends Error {
+  constructor(_nvr: never, message: string) {
+    super(message)
+  }
+}
 
-// throw new UnreachableError(
-//   myVehicle,
-//   `Unexpected vehicle type: ${myVehicle}`,
-// )
+throw new UnreachableError(
+  myVehicle,
+  `Unexpected vehicle type: ${myVehicle}`,
+)
 
 //* Unit Types
-/*
+
 // //? null and undefined
 // let myNull: null = null
 // let myUndefined: undefined = undefined
