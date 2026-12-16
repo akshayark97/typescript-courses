@@ -155,21 +155,21 @@ throw new UnreachableError(
 
 //* Unit Types
 
-// //? null and undefined
-// let myNull: null = null
-// let myUndefined: undefined = undefined
+//? null and undefined
+let myNull: null = null
+let myUndefined: undefined = undefined
 
-// myNull = undefined
-// myUndefined = null
+myNull = undefined
+myUndefined = null
 
-// //? void
-// let myVoid: void = (function() {})()// invoking a void-returning IIFE
+//? void
+let myVoid: void = (function() {})()// invoking a void-returning IIFE
 
-// myVoid = undefined
-// myVoid = null
+myVoid = undefined
+myVoid = null
 
-// myUndefined = myVoid
-// myNull = myVoid
+myUndefined = myVoid
+myNull = myVoid
 
 /**/
 
