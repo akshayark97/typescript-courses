@@ -1,38 +1,38 @@
 //* ES module imports and exports
 
-/*
+
 // //? named imports
-// import { Blueberry, Raspberry } from './berries'
-// import Kiwi from './kiwi' // default import
+import { Blueberry, Raspberry } from './berries'
+import Kiwi from './kiwi' // default import
 
-// export function makeFruitSalad() {} // named export
+export function makeFruitSalad() {} // named export
 
-// export default class FruitBasket {} // default export
+export default class FruitBasket {} // default export
 
-// export { lemon, lime } from './citrus' // re-export
-// export * as berries from './berries' // re-export entire module as a single namespace
+export { lemon, lime } from './citrus' // re-export
+export * as berries from './berries' // re-export entire module as a single namespace
 
-/*
+
 // //? namespace import
-// import * as allBerries from './berries' // namespace import
+import * as allBerries from './berries' // namespace import
 
-// allBerries.Strawberry // using the namespace
-// allBerries.Blueberry
-// allBerries.Raspberry
+allBerries.Strawberry // using the namespace
+allBerries.Blueberry
+allBerries.Raspberry
 
-// export * from './berries' // namespace re-export
+export * from './berries' // namespace re-export
 
 //* Importing types
-/*
-// let x: Raspberry = { color: 'red' }
-// const y = new Raspberry('red')
+
+let x: Raspberry = { color: 'red' }
+const y = new Raspberry('red')
 
 //* Type-only imports
-/*
-// import type { Strawberry } from './berries/strawberry'
 
-// let z: Strawberry = { color: 'red' }
-// new Strawberry()
+import type { Strawberry } from './berries/strawberry'
+
+let z: Strawberry = { color: 'red' }
+new Strawberry() // can't use type as value
 
 //* CommonJS Interop
 /*
@@ -65,4 +65,4 @@
 // }
 
 /**/
-export default {}
+// export default {}
