@@ -34,23 +34,24 @@ function listToDict<T>(
 
   return dict // result
 }
-/*
-// interface HasId {
-//   id: string
-// }
-// interface Dict<T> {
-//   [k: string]: T
-// }
 
-// function listToDict(list: HasId[]): Dict<HasId> {
-//   const dict: Dict<HasId> = {}
+interface HasId {
+  id: string
+}
+interface Dict<T> {
+  [k: string]: T
+}
 
-//   list.forEach((item) => {
-//     dict[item.id] = item
-//   })
+// function listToDict1(list: HasId[]): Dict<HasId> {
+function listToDict1<T extends HasId>(list: T[]): Dict<T> {
+  const dict: Dict<T> = {}
 
-//   return dict
-// }
+  list.forEach((item) => {
+    dict[item.id] = item
+  })
+
+  return dict
+}
 
 /*
 //? Let's make it
