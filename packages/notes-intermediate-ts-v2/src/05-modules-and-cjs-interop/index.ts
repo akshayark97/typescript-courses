@@ -51,13 +51,14 @@ const melon = new Melon()
 melon.cutIntoSlices()
 
 //* Native ES Module support
-/*
-import * as bananaNamespace from './banana.cjs'
-// package.json --> 'type: module', 'type: commonjs'
 
+import * as bananaNamespace2 from './banana.cjs'
+// package.json --> 'type: module', 'type: commonjs'
+bananaNamespace2.Banana
 //* Importing non-ts things
-/*
-// import img from "./ts-logo.png"
+
+import img from "./ts-logo.png"
+import image from "http://example.com/image.html"
 //? Add to global.d.ts
 // declare module '*.png' {
 //   const imgUrl: string
