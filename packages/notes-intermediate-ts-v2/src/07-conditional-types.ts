@@ -2,33 +2,33 @@
 const x = 16
 const isXNegative = x >= 0 ? 'no' : 'yes'
 
-/*
-// class Grill {
-//   startGas() {}
-//   stopGas() {}
-// }
-// class Oven {
-//   setTemperature(degrees: number) {}
-// }
 
-// type CookingDevice<T> = T extends 'grill' ? Grill : Oven
+class Grill {
+  startGas() {}
+  stopGas() {}
+}
+class Oven {
+  setTemperature(degrees: number) {}
+}
 
-// let device1: CookingDevice<'grill'>
-// //   ^?
-// let device2: CookingDevice<'oven'>
-// //   ^?
+type CookingDevice<T> = T extends 'grill' ? Grill : Oven
+
+let device1: CookingDevice<'grill'>
+// //   ^? --> Grill
+let device2: CookingDevice<'oven'>
+// //   ^? --> Oven
 
 //* Expressing Conditions
-/*
-// const one = 1
-// const two = 2
-// const ten = 10
 
-// type IsLowNumber<T> = T extends 1 | 2 ? true : false
-// type TestOne = IsLowNumber<1>
-// type TestTwo = IsLowNumber<2>
-// type TestTen = IsLowNumber<10>
-// type TestTenWithTwo = IsLowNumber<10 | 2>
+const one = 1
+const two = 2
+const ten = 10
+
+type IsLowNumber<T> = T extends 1 | 2 ? true : false
+type TestOne = IsLowNumber<1> // true
+type TestTwo = IsLowNumber<2> // true
+type TestTen = IsLowNumber<10> // false
+type TestTenWithTwo = IsLowNumber<10 | 2> // false | true
 
 //* Extract<T, U>
 /*
