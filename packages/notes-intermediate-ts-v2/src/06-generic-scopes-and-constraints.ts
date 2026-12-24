@@ -53,7 +53,18 @@ function listToDict1<T extends HasId>(list: T[]): Dict<T> {
   return dict
 }
 
-/*
+
+// // satisfies the constraint
+interface ColorWithId extends HasId {
+  color?: string
+}
+
+const myColors: ColorWithId = { id: 'red', color: 'green' }
+myColors.color.substring(0, 3) // giving issue without satisfies constraint
+//solution
+const myColors1 = { id: 'red', color: 'green' } satisfies ColorWithId
+myColors1.color.substring(0, 3)
+
 //? Let's make it
 // function listToDict<T>(list: T[]): Dict<T> {
 
