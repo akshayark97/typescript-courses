@@ -67,69 +67,68 @@ type Pick<T, K extends keyof T> = {
 
 //* Mapping modifiers
 
-/*
+
 // // Make all properties in T optional
-// type _Partial<T> = {
-//   [P in keyof T]?: T[P]
-// }
+type _Partial<T> = {
+  [P in keyof T]?: T[P]
+}
 
 // // Make all properties in T required
-// type _Required<T> = {
-//   [P in keyof T]-?: T[P]
-// }
+type _Required<T> = {
+  [P in keyof T]-?: T[P]
+}
 
 // // Make all properties in T readonly
-// type _Readonly<T> = {
-//   readonly [P in keyof T]: T[P]
-// }
+type _Readonly<T> = {
+  readonly [P in keyof T]: T[P]
+}
 
-/*
 // //! Do not use this -- it's a problematic type!
-// type NotReadonly<T> = {
-//   -readonly [P in keyof T]: T[P]
-// }
+type NotReadonly<T> = {
+  -readonly [P in keyof T]: T[P]
+}
 
 //* Template literal types
-/*
-// type ArtFeatures = 'cabin' | 'tree' | 'sunset'
-// type Colors =
-//   | 'darkSienna'
-//   | 'sapGreen'
-//   | 'titaniumWhite'
-//   | 'prussianBlue'
 
-// type ArtMethodNames = `paint_${Colors}_${ArtFeatures}`
+type ArtFeatures = 'cabin' | 'tree' | 'sunset'
+type Colors =
+  | 'darkSienna'
+  | 'sapGreen'
+  | 'titaniumWhite'
+  | 'prussianBlue'
 
-/*
-// type ArtMethodNames =
-//   `paint${Capitalize<Colors>}${Capitalize<ArtFeatures>}`
+type ArtMethodNames = `paint_${Colors}_${ArtFeatures}`
 
-/*
-// interface DataState {
-//   digits: number[]
-//   names: string[]
-//   flags: Record<'darkMode' | 'mobile', boolean>
-// }
 
-// type DataSDK = {
-//   // The mapped type
-//   [K in keyof DataState as `set${Capitalize<K>}`]: (
-//     arg: DataState[K],
-//   ) => void
-// }
+type ArtMethodNames1 =
+   `paint${Capitalize<Colors>}${Capitalize<ArtFeatures>}`
 
-// function load(dataSDK: DataSDK) {
-//   dataSDK.setDigits([14])
-//   dataSDK.setFlags({ darkMode: true, mobile: false })
-// }
 
-/*
+interface DataState {
+  digits: number[]
+  names: string[]
+  flags: Record<'darkMode' | 'mobile', boolean>
+}
+
+type DataSDK = {
+  // The mapped type
+  [K in keyof DataState as `set${Capitalize<K>}`]: (
+    arg: DataState[K],
+  ) => void
+}
+
+function load(dataSDK: DataSDK) {
+  dataSDK.setDigits([14])
+  dataSDK.setFlags({ darkMode: true, mobile: false })
+}
+
+
 // //? Extracting string literal types
 
-// const courseWebsite = 'Frontend Masters'
+const courseWebsite = 'Frontend Masters'
 
-// type ExtractMasterName<S> = S extends `${infer T} Masters` ? T : never
-// let fe: ExtractMasterName<typeof courseWebsite> = 'Backend'
+type ExtractMasterName<S> = S extends `${infer T} Masters` ? T : never
+let fe: ExtractMasterName<typeof courseWebsite> = 'Backend'
 
 //* Filtering properties out
 /*
