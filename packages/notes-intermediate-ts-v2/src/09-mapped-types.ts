@@ -12,56 +12,58 @@ const fruitCatalog: Dict<Fruit> = {}
 fruitCatalog.apple
 
 //* Our first mapped type
-/*
 
-// // mapped type
-// type MyRecord = { [FruitKey in 'apple' | 'cherry']: Fruit }
 
-// function printFruitCatalog(fruitCatalog: MyRecord) {
-//   fruitCatalog.cherry
-//   fruitCatalog.apple
-//   fruitCatalog.pineapple //! Error
-// }
+// mapped type
+type MyRecord = { [FruitKey in 'apple' | 'cherry']: Fruit }
+
+function printFruitCatalog(fruitCatalog: MyRecord) {
+  fruitCatalog.cherry
+  fruitCatalog.apple
+  fruitCatalog.pineapple //! Error
+}
 
 //* Record
-/*
-// type AnyPossibleKey = keyof any
-// // type MyRecord<K extends keyof any, V> = { [Key in K]: V }
 
-// //
-// // type Record<K extends keyof any, T> = {
-// //   [P in K]: T
-// // }
+type AnyPossibleKey = keyof any
+type MyRecord1<K extends keyof any, V> = 
+{ 
+  [Key in K]: V // like forEach loop
+}
+
+type Record<K extends keyof any, T> = {
+  [P in K]: T
+}
 
 //* Use with indexed access types
-/*
-// type PartOfWindow = {
-//   [Key in 'document' | 'navigator' | 'setTimeout']: Window[Key]
-// }
+
+type PartOfWindow = {
+  [Key in 'document' | 'navigator' | 'setTimeout']: Window[Key]
+}
 // //
-// type PickWindowProperties<Keys extends keyof Window> = {
-//   [Key in Keys]: Window[Key]
-// }
+type PickWindowProperties<Keys extends keyof Window> = {
+  [Key in Keys]: Window[Key]
+}
 // //
-// // type PartOfWindow = PickWindowProperties<
-// //   'document' | 'navigator' | 'setTimeout'
-// // >
+type PartOfWindow1 = PickWindowProperties<
+  'document' | 'navigator' | 'setTimeout'
+>
 
 //* Pick
-/*
-// type PickProperties<ValueType, Keys extends keyof ValueType> = {
-//   [Key in Keys]: ValueType[Key]
-// }
-// // type PartOfWindow = PickProperties<
-// //   Window,
-// //   'document' | 'navigator' | 'setTimeout'
-// // >
+
+type PickProperties<ValueType, Keys extends keyof ValueType> = {
+  [Key in Keys]: ValueType[Key]
+}
+type PartOfWindow2 = PickProperties<
+  Window,
+  'document' | 'navigator' | 'setTimeout'
+>
 
 // //
-// // From T, pick a set of properties whose keys are in the union K
-// // type Pick<T, K extends keyof T> = {
-// //   [P in K]: T[P]
-// // }
+// From T, pick a set of properties whose keys are in the union K
+type Pick<T, K extends keyof T> = {
+  [P in K]: T[P]
+}
 
 //* Mapping modifiers
 
