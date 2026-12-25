@@ -50,20 +50,30 @@ type t2 = GetFirstArg2<typeof bar>
 //         : never;
 
 //* Constraints to infer
-/*
-// type GetFirstStringIshElement<T> = T extends readonly [
-//   infer S,
-//   ..._: any[],
-// ]
-//   ? S
-//   : never
 
-// const t1 = ['success', 2, 1, 4] as const
-// const t2 = [4, 54, 5] as const
-// let firstT1: GetFirstStringIshElement<typeof t1>
-// let firstT2: GetFirstStringIshElement<typeof t2>
+type GetFirstStringIshElement<T> = T extends readonly [
+  infer S,
+  ..._: any[],
+]
+  ? S
+  : never
 
-/*
+// or
+type GetFirstStringIshElement1<T> = T extends readonly [
+    infer S extends string,
+    ..._: any[],
+]
+ ? string
+ : never
+
+const t1 = ['success', 2, 1, 4] as const
+const t2 = [4, 54, 5] as const
+let firstT1: GetFirstStringIshElement<typeof t1>
+let firstT2: GetFirstStringIshElement<typeof t2>
+
+let firstT3: GetFirstStringIshElement1<typeof t1>
+let firstT4: GetFirstStringIshElement1<typeof t2>
+
 //? axd infer
 // infer S extends string,
 
